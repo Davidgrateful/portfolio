@@ -3,7 +3,7 @@ import { contact } from "../data/davidPortfolio";
 
 const DEFAULT_CONFIG = {
   marquees: {
-    home: "Web3 Strategy * Social Media Management * Community Growth * Campaign Execution * Project Coordination * ",
+    home: "Marketing * Content * Video * Community * Apps * Games * Products * ",
     about: "* MASS COMMUNICATION * PUBLIC RELATIONS * AUDIENCE ENGAGEMENT * BRAND STORYTELLING ",
     blog: "* WEB3 GROWTH NOTES * CAMPAIGN THINKING * COMMUNITY STRATEGY ",
     services: "* SOCIAL * STRATEGY * COMMUNITY * CONTENT * EXECUTION "

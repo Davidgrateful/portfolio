@@ -17,14 +17,14 @@ export default function About() {
             </FadeIn>
             <RevealLine>
               <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none">
-                Web3 project manager, social media manager, and community growth operator.
+                Marketing, content, and community. Then I started building things too.
               </h1>
             </RevealLine>
           </div>
           <div className="space-y-6 text-lg md:text-xl text-sec/70 leading-relaxed">
             <FadeIn delay={0.1}>
               <p>
-                I'm David Grateful, a Project Manager and Social Media Manager with experience across Web3, gaming, NFTs, RWAs, wallets, protocols, Base, Solana, and community-led brands.
+                I'm David Grateful. I started in marketing &mdash; strategy, content, community, campaigns &mdash; mostly across Web3: gaming, NFTs, wallets, protocols, Base, Solana, and the communities that formed around them.
               </p>
             </FadeIn>
             <FadeIn delay={0.2}>

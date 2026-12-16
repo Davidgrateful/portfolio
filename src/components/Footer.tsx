@@ -39,7 +39,7 @@ export default function Footer() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-12 gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10 w-full lg:w-auto">
             <div>
               <h4 className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold mb-6">Links</h4>
               <ul className="space-y-3 font-medium text-sm">
@@ -72,7 +72,7 @@ export default function Footer() {
 
             <div>
               <h4 className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold mb-6">Direct</h4>
-              <p className="text-white/85 font-medium text-sm">{contact.email}</p>
+              <p className="text-white/85 font-medium text-sm break-all">{contact.email}</p>
               <p className="text-white/60 font-medium text-sm mt-2">{contact.phone}</p>
             </div>
           </div>

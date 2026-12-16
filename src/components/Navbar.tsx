@@ -106,7 +106,7 @@ export default function Navbar() {
                 <div className="rounded-3xl bg-white/10 border border-white/10 p-8 max-w-md">
                   <h3 className="text-2xl font-black mb-3">David Grateful</h3>
                   <p className="text-white/65 leading-relaxed">
-                    Project Manager & Social Media Manager for Web3, gaming, NFTs, RWAs, wallets, Base, Solana, and community-led brands.
+                    I make things for the internet — marketing, products, apps, games, content, and communities. Sometimes all at once.
                   </p>
                   <a href={contact.calendly} target="_blank" rel="noopener noreferrer" className="inline-flex mt-6 text-sky-300 text-xs font-black uppercase tracking-[0.18em]">
                     Book a Call
@@ -116,7 +116,7 @@ export default function Navbar() {
             </div>
 
             <div className="flex justify-between items-end w-full text-xs text-white/40 uppercase tracking-widest font-medium">
-              <div>Built for Web3 growth</div>
+              <div>Built with care</div>
               <div>2026</div>
             </div>
           </motion.div>
