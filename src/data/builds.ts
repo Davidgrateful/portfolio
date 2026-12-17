@@ -53,6 +53,14 @@ export const disciplines: { name: Discipline; line: string; formats: string[] }[
 
 export const builds: Build[] = [
   {
+    name: "Payvice",
+    discipline: "Apps",
+    summary:
+      "A fintech app for payments and transfers, built at Itex. Designed the core flows — sending and receiving money, bill payments, and the everyday screens people actually live in.",
+    role: "Product Designer",
+    tools: ["Figma"],
+  },
+  {
     name: "Raid Shooter",
     discipline: "Games",
     summary:
