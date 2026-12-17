@@ -11,6 +11,8 @@ import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import BackgroundWave from "./components/BackgroundWave";
 import ScrollToTop from "./components/ScrollToTop";
+import PortfolioGuide from "./components/PortfolioGuide";
+import { lenisRef } from "./lib/lenisStore";
 
 import Home from "./pages/Home";
 import Works from "./pages/Works";
@@ -38,8 +40,10 @@ function App() {
     }
 
     requestAnimationFrame(raf);
+    lenisRef.current = lenis;
 
     return () => {
+      lenisRef.current = null;
       lenis.destroy();
     };
   }, []);
@@ -67,6 +71,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
+        <PortfolioGuide />
       </div>
     </>
   );
