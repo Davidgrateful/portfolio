@@ -39,7 +39,7 @@ export default function PortfolioGuide() {
   const prefersReducedMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(true);
   const [bubble, setBubble] = useState<Bubble>(null);
-  const [pastHero, setPastHero] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
 
   const hasScrolledRef = useRef(false);
   const isAutoScrollingRef = useRef(false);
@@ -54,16 +54,22 @@ export default function PortfolioGuide() {
     if (stored !== null) setEnabled(stored === "true");
   }, []);
 
-  // The Hero already has its own character — stay out of view until the
-  // visitor has scrolled past it, so there's never a duplicate on screen.
+  // The Hero and the Attention Machine (Chapter 1) each have their own
+  // character moment — stay out of view while either is on screen, so
+  // there's never a duplicate mascot visible at once.
   useEffect(() => {
     const check = () => {
       const hero = document.getElementById("hero");
-      if (!hero) {
-        setPastHero(true);
-        return;
+      const heroClear = !hero || hero.getBoundingClientRect().bottom < window.innerHeight * 0.4;
+
+      const machine = document.getElementById("attention-machine");
+      let machineClear = true;
+      if (machine) {
+        const r = machine.getBoundingClientRect();
+        machineClear = r.bottom <= 0 || r.top >= window.innerHeight;
       }
-      setPastHero(hero.getBoundingClientRect().bottom < window.innerHeight * 0.4);
+
+      setShowGuide(heroClear && machineClear);
     };
     check();
     window.addEventListener("scroll", check, { passive: true });
@@ -191,7 +197,7 @@ export default function PortfolioGuide() {
   return (
     <div
       className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[60] flex flex-col items-end gap-2 transition-opacity duration-500 ${
-        pastHero ? "opacity-100" : "opacity-0 invisible pointer-events-none"
+        showGuide ? "opacity-100" : "opacity-0 invisible pointer-events-none"
       }`}
     >
       <AnimatePresence>

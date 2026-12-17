@@ -97,7 +97,7 @@ export default function AttentionMachine() {
   const markerLeft = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <div ref={trackRef} className="py-10">
+    <div ref={trackRef} id="attention-machine" className="py-10">
       {/* Desktop: scroll-driven horizontal machine */}
       <div className="hidden lg:block">
         <div className="relative h-16 mb-4 mx-[7%]">
