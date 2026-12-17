@@ -15,7 +15,7 @@ const DEFAULT_CONFIG = {
     },
     about: {
       title: "Strategy, Content & Community Execution",
-      text: "I help Web3 brands communicate clearly, coordinate work, and grow active communities across fast-moving markets."
+      text: "I help crypto brands communicate clearly, coordinate work, and grow active communities across fast-moving markets."
     }
   },
   cta: {

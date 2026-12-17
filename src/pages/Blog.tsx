@@ -15,7 +15,7 @@ export default function Blog() {
           </RevealLine>
           <FadeIn delay={0.2}>
             <p className="text-xl md:text-2xl text-sec/65 max-w-3xl font-medium">
-              Thoughts on Web3 content, community growth, wallets, gaming, campaigns, NFTs, RWAs, Base, and Solana.
+              Thoughts on crypto content, community growth, wallets, gaming, campaigns, NFTs, RWAs, Base, and Solana.
             </p>
           </FadeIn>
         </div>

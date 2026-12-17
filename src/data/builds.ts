@@ -42,7 +42,7 @@ export const disciplines: { name: Discipline; line: string; formats: string[] }[
   {
     name: "Games",
     line: "Games and playable ideas — and the communities that form around them.",
-    formats: ["Game ideas", "Web3 gaming", "Community"],
+    formats: ["Game ideas", "Crypto gaming", "Community"],
   },
   {
     name: "Content & Video",
@@ -97,7 +97,7 @@ export const builds: Build[] = [
     summary:
       "An AI trading terminal: MT5-style charts, an Auto-Trade that draws its plan and trades with risk controls you can edit or switch off, wallet connect, and Naira pricing for Nigeria. Free to start on a $100k paper account.",
     role: "Design & development",
-    tools: ["Next.js", "AI trading", "Web3 wallet"],
+    tools: ["Next.js", "AI trading", "Crypto wallet"],
     link: "https://onyix-tradeai.vercel.app/",
     image: "/work/onyix.jpg",
   },

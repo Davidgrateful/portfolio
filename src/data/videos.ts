@@ -2,7 +2,7 @@
 // Posters live in /public/work/videos/<id>.jpg. To add a video, add an entry
 // and drop its thumbnail in that folder.
 
-export type VideoTopic = "Building in public" | "AI" | "Web3" | "Creator life";
+export type VideoTopic = "Building in public" | "AI" | "Crypto" | "Creator life";
 
 export interface Video {
   id: string;
@@ -25,7 +25,7 @@ export const videos: Video[] = [
     date: "2026-09-21",
     seconds: 46,
     orientation: "portrait",
-    topic: "Web3",
+    topic: "Crypto",
   },
   {
     id: "2095042260639355212",
@@ -142,7 +142,7 @@ export const videos: Video[] = [
     date: "2026-06-04",
     seconds: 54,
     orientation: "portrait",
-    topic: "Web3",
+    topic: "Crypto",
   },
   {
     id: "2061738057452159328",

@@ -31,7 +31,7 @@ export default function AboutPreview() {
           </FadeIn>
           <FadeIn delay={0.3}>
             <p className="text-lg md:text-xl text-white/70 leading-relaxed mt-6">
-              Mass Communication degree. A few years deep in Web3 marketing — wallets, games, protocols, communities that actually show up. Somewhere along the way I picked up code, design, and a habit of shipping things nobody asked for.
+              Mass Communication degree. A few years deep in crypto marketing — wallets, games, protocols, communities that actually show up. Somewhere along the way I picked up code, design, and a habit of shipping things nobody asked for.
             </p>
           </FadeIn>
           <FadeIn delay={0.4}>

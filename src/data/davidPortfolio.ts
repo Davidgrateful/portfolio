@@ -7,7 +7,6 @@ export const contact = {
 };
 
 export const focusAreas = [
-  "Web3",
   "Gaming",
   "NFTs",
   "RWAs",
@@ -30,7 +29,7 @@ export const supportedBrands = [
     link: "https://www.bify.io",
     role: "Project Manager & Social Media Manager",
     category: "NFTs / RWAs / AI / Infrastructure",
-    description: "Managed content direction, campaign planning, community communication, brand positioning, and social media strategy around NFTs, RWAs, AI tooling, and Web3 infrastructure."
+    description: "Managed content direction, campaign planning, community communication, brand positioning, and social media strategy around NFTs, RWAs, AI tooling, and on-chain infrastructure."
   },
   {
     name: "Gaming on Base",
@@ -58,28 +57,28 @@ export const supportedBrands = [
     tags: ["Wallets"],
     role: "Social Media & Community Growth Support",
     category: "Wallets / Onboarding",
-    description: "Supported wallet-focused content, community education, campaign awareness, Web3 onboarding, and social media communication around user adoption."
+    description: "Supported wallet-focused content, community education, campaign awareness, onboarding, and social media communication around user adoption."
   },
   {
     name: "Candyland Carnage",
     tags: ["Gaming"],
     role: "Gaming Content & Community Support",
-    category: "Web3 Gaming",
-    description: "Supported gaming-related content, community engagement, promotional strategy, and social visibility for a Web3 gaming project."
+    category: "Gaming",
+    description: "Supported gaming-related content, community engagement, promotional strategy, and social visibility for a gaming project."
   },
   {
     name: "PartyIcons",
     tags: ["Community"],
     role: "Social Media & Brand Visibility Support",
     category: "Entertainment / Culture",
-    description: "Worked on brand visibility, social content, campaign ideas, and community engagement within the Web3 entertainment and culture space."
+    description: "Worked on brand visibility, social content, campaign ideas, and community engagement within the entertainment and culture space."
   },
   {
     name: "Ithaca Protocol",
     tags: ["Protocols"],
     role: "Content & Community Communication Support",
     category: "Protocol",
-    description: "Supported content planning, protocol awareness, Web3 positioning, and community communication."
+    description: "Supported content planning, protocol awareness, brand positioning, and community communication."
   },
   {
     name: "Gampongamp",
@@ -105,9 +104,9 @@ export const supportedBrands = [
   {
     name: "champzErc",
     tags: ["Community"],
-    role: "Web3 Social Content & Community Growth Support",
-    category: "Web3 Community",
-    description: "Supported Web3 social content, community growth, promotional ideas, and engagement strategy."
+    role: "Social Content & Community Growth Support",
+    category: "Community",
+    description: "Supported social content, community growth, promotional ideas, and engagement strategy."
   },
   {
     name: "Harley Forum",
@@ -145,7 +144,7 @@ export const skills = [
   "Social Media Management",
   "Content Strategy",
   "Community Management",
-  "Web3 Marketing",
+  "Crypto Marketing",
   "X/Twitter Growth Strategy",
   "Campaign Planning",
   "Brand Positioning",
@@ -158,7 +157,7 @@ export const skills = [
   "Partnership Communication",
   "Event & Space Planning",
   "Community Campaign Execution",
-  "Web3 User Education",
+  "Crypto User Education",
   "Brand Storytelling"
 ];
 
@@ -180,7 +179,7 @@ export const services = [
     description: "I create content frameworks that help brands communicate clearly, build authority, and attract the right audience."
   },
   {
-    title: "Web3 Community Growth",
+    title: "Community Growth",
     description: "I help NFT, gaming, RWA, wallet, protocol, meme, and ecosystem projects build stronger communities through storytelling, campaigns, engagement, and platform-native content."
   },
   {
@@ -210,7 +209,7 @@ export const strategyNotes = [
     excerpt: "When people understand what the asset represents, why it matters, and how the community participates, the project becomes easier to trust."
   },
   {
-    title: "Turning Web3 Campaigns Into Community Habits",
+    title: "Turning Campaigns Into Community Habits",
     category: "Campaign Execution",
     excerpt: "Strong campaigns do not end at announcement day. They create loops: updates, replies, spaces, recaps, and reasons to return."
   },

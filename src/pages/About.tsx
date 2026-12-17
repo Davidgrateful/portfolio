@@ -24,7 +24,7 @@ export default function About() {
           <div className="space-y-6 text-lg md:text-xl text-sec/70 leading-relaxed">
             <FadeIn delay={0.1}>
               <p>
-                I'm David Grateful. I started in marketing &mdash; strategy, content, community, campaigns &mdash; mostly across Web3: gaming, NFTs, wallets, protocols, Base, Solana, and the communities that formed around them.
+                I'm David Grateful. I started in marketing &mdash; strategy, content, community, campaigns &mdash; mostly in crypto: gaming, NFTs, wallets, protocols, Base, Solana, and the communities that formed around them.
               </p>
             </FadeIn>
             <FadeIn delay={0.2}>
@@ -34,7 +34,7 @@ export default function About() {
             </FadeIn>
             <FadeIn delay={0.3}>
               <p>
-                My work sits between social media management, project coordination, brand storytelling, and Web3 growth. I understand how to turn ideas into campaigns, campaigns into traction, and communities into active ecosystems.
+                My work sits between social media management, project coordination, brand storytelling, and community growth. I understand how to turn ideas into campaigns, campaigns into traction, and communities into active ecosystems.
               </p>
             </FadeIn>
             <FadeIn delay={0.4}>

@@ -136,7 +136,7 @@ export default function Works() {
                   {supportedBrands.length}
                 </p>
                 <p className="text-sm sm:text-base text-main/70 leading-relaxed">
-                  brands and communities supported across Web3 gaming, wallets, NFTs, RWAs, protocols, Base and Solana.
+                  brands and communities supported across gaming, wallets, NFTs, RWAs, protocols, Base and Solana.
                 </p>
               </motion.div>
             )}
@@ -176,7 +176,7 @@ export default function Works() {
               >
                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-sec/50 mb-8">Content & Video</p>
                 <p className="font-display text-5xl sm:text-6xl font-black tracking-tighter leading-none mb-2">{videos.length}</p>
-                <p className="text-sm sm:text-base text-sec/70 mb-6">videos on building in public, AI, Web3 and creator life.</p>
+                <p className="text-sm sm:text-base text-sec/70 mb-6">videos on building in public, AI, crypto and creator life.</p>
                 <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em]">
                   Watch them all <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
