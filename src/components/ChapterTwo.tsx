@@ -1,7 +1,7 @@
 import { AppWindow, ArrowUpRight, Clapperboard, Code2, Gamepad2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { RevealLine, FadeIn } from "./Animations";
-import BuildCard from "./board/BuildCard";
+import FannedBuilds from "./chapter-two/FannedBuilds";
 import VideoCard from "./board/VideoCard";
 import { builds, disciplines } from "../data/builds";
 import { videos } from "../data/videos";
@@ -74,13 +74,9 @@ export default function ChapterTwo() {
             <RevealLine>
               <h3 className="text-3xl md:text-5xl font-black tracking-tighter mb-10">Recent builds.</h3>
             </RevealLine>
-            <div className="pin-board columns-2 lg:columns-4 gap-3 sm:gap-5">
-              {builds.slice(0, 6).map((build, i) => (
-                <FadeIn key={build.name} delay={i * 0.05}>
-                  <BuildCard build={build} />
-                </FadeIn>
-              ))}
-            </div>
+            <FadeIn delay={0.1}>
+              <FannedBuilds builds={builds} />
+            </FadeIn>
           </div>
         )}
 
