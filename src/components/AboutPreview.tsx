@@ -1,7 +1,46 @@
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { RevealLine, FadeIn } from "./Animations";
 import MagneticButton from "./MagneticButton";
 import { Link } from "react-router-dom";
+
+interface TagProps {
+  label: string;
+  tone: string;
+  pos: string;
+  baseRotate: number;
+  delay: number;
+  duration: number;
+}
+
+// A single drifting pastel chip — independent, slow, barely-there motion so
+// the cluster reads as texture around the headline, not a distraction.
+function FloatingTag({ label, tone, pos, baseRotate, delay, duration }: TagProps) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.span
+      className={`absolute ${pos} ${tone} text-sec text-[10px] sm:text-[11px] font-black uppercase tracking-[0.08em] px-3 py-1.5 rounded-lg shadow-md select-none pointer-events-none whitespace-nowrap`}
+      initial={{ rotate: baseRotate }}
+      animate={
+        reduceMotion
+          ? { rotate: baseRotate }
+          : { y: [0, -6, 0], rotate: [baseRotate, baseRotate + 3, baseRotate] }
+      }
+      transition={{ duration, repeat: Infinity, ease: "easeInOut", delay }}
+    >
+      {label}
+    </motion.span>
+  );
+}
+
+const TAGS: TagProps[] = [
+  { label: "Marketing", tone: "bg-sky", pos: "-top-8 left-[6%]", baseRotate: -9, delay: 0, duration: 5.2 },
+  { label: "Content", tone: "bg-butter", pos: "top-[4%] -right-8", baseRotate: 7, delay: 0.4, duration: 4.6 },
+  { label: "Community", tone: "bg-blush", pos: "top-[46%] -left-12", baseRotate: 5, delay: 0.8, duration: 5.8 },
+  { label: "Apps", tone: "bg-sage", pos: "top-[60%] -right-10", baseRotate: -6, delay: 0.2, duration: 5.0 },
+  { label: "Games", tone: "bg-lilac", pos: "-bottom-7 left-[16%]", baseRotate: 8, delay: 0.6, duration: 4.8 },
+  { label: "Growth", tone: "bg-sky", pos: "bottom-[10%] -right-6", baseRotate: -4, delay: 1.0, duration: 5.4 },
+];
 
 export default function AboutPreview() {
   return (
@@ -12,6 +51,11 @@ export default function AboutPreview() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 items-start">
         <FadeIn>
           <div className="sticky top-24">
+            <div className="hidden lg:block">
+              {TAGS.map((tag) => (
+                <FloatingTag key={tag.label} {...tag} />
+              ))}
+            </div>
             <p className="text-red text-[11px] font-black uppercase tracking-[0.35em] mb-5">The story so far</p>
             <h2 className="text-4xl md:text-6xl font-black tracking-tighter leading-none">
               I make people care.
