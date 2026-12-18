@@ -63,14 +63,23 @@ export default function Works() {
                 <button
                   key={s}
                   onClick={() => setSection(s)}
-                  className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
-                    active ? "bg-sec text-main" : "bg-white text-sec/70 hover:bg-sec/5 hover:text-sec"
+                  className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${
+                    active ? "text-main" : "bg-white text-sec/70 hover:bg-sec/5 hover:text-sec"
                   }`}
                 >
-                  {s}
-                  {countFor(s) > 0 && (
-                    <span className={`ml-2 text-xs ${active ? "text-main/50" : "text-sec/35"}`}>{countFor(s)}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="work-section-pill"
+                      className="absolute inset-0 rounded-full bg-sec"
+                      transition={{ type: "spring", stiffness: 500, damping: 36 }}
+                    />
                   )}
+                  <span className="relative">
+                    {s}
+                    {countFor(s) > 0 && (
+                      <span className={`ml-2 text-xs ${active ? "text-main/50" : "text-sec/35"}`}>{countFor(s)}</span>
+                    )}
+                  </span>
                 </button>
               );
             })}
@@ -90,12 +99,21 @@ export default function Works() {
                 <button
                   key={f}
                   onClick={() => setFilter(f)}
-                  className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-bold transition-all ${
+                  className={`relative shrink-0 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${
                     active ? "border-sec text-sec" : "border-sec/10 text-sec/55 hover:border-sec/30 hover:text-sec"
                   }`}
                 >
-                  {f}
-                  <span className="ml-1.5 text-sec/35">{count}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="work-filter-pill"
+                      className="absolute inset-0 rounded-full bg-sec/[0.06]"
+                      transition={{ type: "spring", stiffness: 500, damping: 36 }}
+                    />
+                  )}
+                  <span className="relative">
+                    {f}
+                    <span className="ml-1.5 text-sec/35">{count}</span>
+                  </span>
                 </button>
               );
             })}
@@ -143,7 +161,7 @@ export default function Works() {
 
             {shownBuilds.map((build) => (
               <motion.div
-                key={build.name}
+                key={`build-${build.name}`}
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
@@ -185,7 +203,7 @@ export default function Works() {
 
             {brands.map((brand) => (
               <motion.article
-                key={brand.name}
+                key={`brand-${brand.name}`}
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, useVelocity, MotionValue } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import PinCover, { seedOf } from "../board/PinCover";
 import type { Build } from "../../data/builds";
@@ -9,15 +9,22 @@ interface CardProps {
   index: number;
   total: number;
   progress: MotionValue<number>;
+  velocity: MotionValue<number>;
 }
 
 // One card in the fan. Its tilt, scale, lift and stacking order are all
 // derived from how far its "home" position sits from the current scroll
-// progress — the card nearest the center reads as the focused one.
-function FannedCard({ build, index, total, progress }: CardProps) {
+// progress — the card nearest the center reads as the focused one. A flick
+// adds its own extra tilt on top, proportional to how fast you dragged.
+function FannedCard({ build, index, total, progress, velocity }: CardProps) {
   const center = total <= 1 ? 0 : index / (total - 1);
   const distance = useTransform(progress, (p) => p - center);
-  const rotate = useTransform(distance, [-0.5, 0, 0.5], [-16, 0, 16]);
+  const velocityTilt = useTransform(velocity, [-3, 0, 3], [14, 0, -14]);
+  const rotate = useTransform([distance, velocityTilt], (latest) => {
+    const [d, vt] = latest as [number, number];
+    const base = Math.max(-16, Math.min(16, d * 32));
+    return base + vt;
+  });
   const scale = useTransform(distance, [-0.5, 0, 0.5], [0.84, 1, 0.84]);
   const y = useTransform(distance, [-0.5, 0, 0.5], [22, 0, 22]);
   const imageOpacity = useTransform(distance, [-0.6, 0, 0.6], [0.55, 1, 0.55]);
@@ -71,6 +78,7 @@ function FannedCard({ build, index, total, progress }: CardProps) {
 export default function FannedBuilds({ builds }: { builds: Build[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const { scrollXProgress } = useScroll({ container: trackRef });
+  const scrollVelocity = useVelocity(scrollXProgress);
   const fillWidth = useTransform(scrollXProgress, (p) => `${p * 100}%`);
 
   return (
@@ -80,7 +88,14 @@ export default function FannedBuilds({ builds }: { builds: Build[] }) {
         className="flex items-center overflow-x-auto overflow-y-visible snap-x snap-mandatory pb-8 pt-6 px-[32vw] sm:px-[26vw] lg:px-[22vw]"
       >
         {builds.map((build, i) => (
-          <FannedCard key={build.name} build={build} index={i} total={builds.length} progress={scrollXProgress} />
+          <FannedCard
+            key={build.name}
+            build={build}
+            index={i}
+            total={builds.length}
+            progress={scrollXProgress}
+            velocity={scrollVelocity}
+          />
         ))}
       </div>
 

@@ -61,10 +61,11 @@ function StageNode({
         <AnimatePresence>
           {videoOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -6, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: -6, height: 0 }}
-              transition={{ duration: 0.25 }}
+              initial={{ opacity: 0, scale: 0.85, y: -4, height: 0 }}
+              animate={{ opacity: 1, scale: 1, y: 0, height: "auto" }}
+              exit={{ opacity: 0, scale: 0.85, y: -4, height: 0 }}
+              transition={{ duration: 0.25, ease: [0.34, 1.2, 0.64, 1] }}
+              style={{ transformOrigin: "top center" }}
               className="mt-3 flex flex-wrap justify-center gap-1.5 overflow-hidden"
             >
               {VIDEO_TAGS.map((tag) => (

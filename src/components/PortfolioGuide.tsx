@@ -215,11 +215,13 @@ export default function PortfolioGuide() {
       </AnimatePresence>
 
       <div className="flex items-end gap-2 pointer-events-auto">
-        <button
+        <motion.button
           type="button"
           onClick={toggle}
           aria-pressed={enabled}
           aria-label={enabled ? "Turn off the guide" : "Turn on the guide"}
+          whileTap={{ scaleX: 1.22, scaleY: 0.78 }}
+          transition={{ type: "spring", stiffness: 600, damping: 20 }}
           className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-[10px] font-black uppercase tracking-[0.12em] shadow-sm transition-colors ${
             enabled
               ? "bg-sec text-main border-sec"
@@ -228,7 +230,7 @@ export default function PortfolioGuide() {
         >
           <Compass className="w-3.5 h-3.5" />
           <span className={`w-1.5 h-1.5 rounded-full ${enabled ? "bg-thr" : "bg-sec/30"}`} />
-        </button>
+        </motion.button>
 
         <div className="w-14 h-14 sm:w-16 sm:h-16">
           <DavidCharacter className="w-full h-full" />
