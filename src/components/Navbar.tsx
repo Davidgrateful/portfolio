@@ -90,11 +90,11 @@ export default function Navbar() {
                 {links.map((link, i) => (
                   <motion.div key={link.name} initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.1 }}>
                     {link.href.startsWith("#") ? (
-                      <a href={link.href} onClick={() => setIsOpen(false)} className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter hover:text-sky-300 transition-colors flex justify-between items-center group">
+                      <a href={link.href} onClick={() => setIsOpen(false)} className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter hover:text-thr transition-colors flex justify-between items-center group">
                         {link.name}<span className="text-2xl md:text-4xl font-light opacity-50">+</span>
                       </a>
                     ) : (
-                      <Link to={link.href} onClick={() => setIsOpen(false)} className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter hover:text-sky-300 transition-colors flex justify-between items-center group">
+                      <Link to={link.href} onClick={() => setIsOpen(false)} className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter hover:text-thr transition-colors flex justify-between items-center group">
                         {link.name}<span className="text-2xl md:text-4xl font-light opacity-50">+</span>
                       </Link>
                     )}
@@ -108,7 +108,7 @@ export default function Navbar() {
                   <p className="text-white/65 leading-relaxed">
                     I make things for the internet — marketing, products, apps, games, content, and communities. Sometimes all at once.
                   </p>
-                  <a href={contact.calendly} target="_blank" rel="noopener noreferrer" className="inline-flex mt-6 text-sky-300 text-xs font-black uppercase tracking-[0.18em]">
+                  <a href={contact.calendly} target="_blank" rel="noopener noreferrer" className="inline-flex mt-6 text-thr text-xs font-black uppercase tracking-[0.18em]">
                     Book a Call
                   </a>
                 </div>

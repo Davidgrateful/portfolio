@@ -39,7 +39,7 @@ function FannedCard({ build, index, total, progress, velocity }: CardProps) {
         {build.image ? (
           <div className="relative overflow-hidden rounded-[1.25rem] bg-main/5 aspect-[16/10]">
             <img src={build.image} alt={build.name} loading="lazy" className="w-full h-full object-cover" />
-            <span className="absolute top-3 left-3 rounded-full bg-main/85 backdrop-blur px-3 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-sec">
+            <span className="absolute top-3 left-3 rounded-full bg-main/85 backdrop-blur px-3 py-1 text-xs font-bold text-sec">
               {build.discipline}
             </span>
           </div>
@@ -52,7 +52,7 @@ function FannedCard({ build, index, total, progress, velocity }: CardProps) {
           <h3 className="text-lg sm:text-xl font-black tracking-tight leading-tight">{build.name}</h3>
           {build.link && <ArrowUpRight className="w-4 h-4 shrink-0 mt-1 text-main/40" />}
         </div>
-        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.14em] text-sky-300 mt-1">
+        <p className="text-xs sm:text-sm font-bold text-thr mt-1">
           {build.role}
         </p>
       </motion.div>
@@ -103,7 +103,7 @@ export default function FannedBuilds({ builds }: { builds: Build[] }) {
         <div className="relative flex-1 h-[2px] rounded-full bg-main/10 overflow-hidden">
           <motion.div className="absolute inset-y-0 left-0 bg-red" style={{ width: fillWidth }} />
         </div>
-        <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-main/40 whitespace-nowrap">
+        <p className="text-sm text-main/40 whitespace-nowrap">
           Drag to explore
         </p>
       </div>

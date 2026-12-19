@@ -1,7 +1,6 @@
 import { Key, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence, MotionValue } from "motion/react";
 import { Lightbulb, MessageSquare, Layers, Clapperboard, Users, Heart } from "lucide-react";
-import { FadeIn } from "../Animations";
 import DavidCharacter from "../DavidCharacter";
 import { attentionStages } from "../../data/chapterOne";
 
@@ -50,7 +49,7 @@ function StageNode({
       >
         <Icon className="w-5 h-5" />
       </motion.button>
-      <motion.p style={{ opacity }} className="mt-4 text-[11px] font-black uppercase tracking-[0.18em]">
+      <motion.p style={{ opacity }} className="mt-4 text-sm font-bold">
         {label}
       </motion.p>
       <motion.p style={{ opacity }} className="mt-1.5 text-[12.5px] text-muted leading-snug px-1">
@@ -66,16 +65,9 @@ function StageNode({
               exit={{ opacity: 0, scale: 0.85, y: -4, height: 0 }}
               transition={{ duration: 0.25, ease: [0.34, 1.2, 0.64, 1] }}
               style={{ transformOrigin: "top center" }}
-              className="mt-3 flex flex-wrap justify-center gap-1.5 overflow-hidden"
+              className="mt-3 overflow-hidden"
             >
-              {VIDEO_TAGS.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[9px] font-bold uppercase tracking-wide bg-blue-50 text-thr px-2 py-1 rounded-full whitespace-nowrap"
-                >
-                  {tag}
-                </span>
-              ))}
+              <p className="text-xs text-thr font-semibold leading-snug">{VIDEO_TAGS.join(", ")}</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -138,29 +130,18 @@ export default function AttentionMachine() {
           const isVideo = stage.key === "video";
           return (
             <div key={stage.key}>
-              <FadeIn delay={Math.min(i * 0.05, 0.25)}>
-                <div className="flex items-start gap-4 py-4">
-                  <div className="w-12 h-12 shrink-0 rounded-2xl bg-white border border-sec/10 shadow-sm flex items-center justify-center text-sec">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="pt-1.5">
-                    <p className="text-[11px] font-black uppercase tracking-[0.18em]">{stage.label}</p>
-                    <p className="text-sm text-muted mt-1.5 leading-relaxed max-w-sm">{stage.caption}</p>
-                    {isVideo && (
-                      <div className="flex flex-wrap gap-1.5 mt-3">
-                        {VIDEO_TAGS.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[9px] font-bold uppercase tracking-wide bg-blue-50 text-thr px-2 py-1 rounded-full"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+              <div className="flex items-start gap-4 py-4">
+                <div className="w-12 h-12 shrink-0 rounded-2xl bg-white border border-sec/10 shadow-sm flex items-center justify-center text-sec">
+                  <Icon className="w-5 h-5" />
                 </div>
-              </FadeIn>
+                <div className="pt-1.5">
+                  <p className="text-sm font-bold">{stage.label}</p>
+                  <p className="text-sm text-muted mt-1.5 leading-relaxed max-w-sm">{stage.caption}</p>
+                  {isVideo && (
+                    <p className="text-xs text-thr font-semibold mt-3 leading-relaxed">{VIDEO_TAGS.join(", ")}</p>
+                  )}
+                </div>
+              </div>
               {i < attentionStages.length - 1 && (
                 <div className="pl-[22px] text-muted/40 leading-none select-none">↓</div>
               )}

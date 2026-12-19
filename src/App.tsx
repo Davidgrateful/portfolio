@@ -9,7 +9,6 @@ import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
-import BackgroundWave from "./components/BackgroundWave";
 import ScrollToTop from "./components/ScrollToTop";
 import PortfolioGuide from "./components/PortfolioGuide";
 import { lenisRef } from "./lib/lenisStore";
@@ -52,7 +51,6 @@ function App() {
     <>
       <ScrollToTop />
       <div className="text-sec min-h-screen font-sans selection:bg-sec selection:text-main transition-colors duration-700 bg-main">
-        <BackgroundWave />
         <CustomCursor />
         <Navbar />
         <Routes>
