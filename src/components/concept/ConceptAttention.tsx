@@ -21,6 +21,7 @@ export default function ConceptAttention() {
             tone={tones[i % tones.length]}
             rotate={rotations[i % rotations.length]}
             tape={tapes[i % tapes.length]}
+            index={i}
             className="w-[15rem] sm:w-[17rem]"
           >
             <div className="p-5 sm:p-6">

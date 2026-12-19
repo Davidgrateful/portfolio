@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 export type StickerTone = "butter" | "sage" | "blush" | "sky" | "lilac" | "mustard" | "main";
 
@@ -27,14 +28,26 @@ interface StickerCardProps {
   rotate?: number;
   tape?: "left" | "right" | "none";
   torn?: boolean;
+  /** Position in a staggered group — later cards land a beat after earlier ones. */
+  index?: number;
   className?: string;
   children: ReactNode;
 }
 
 /** A taped-down, hand-rotated card — the base unit of the Sticker Book concept. */
-export default function StickerCard({ tone = "main", rotate = 0, tape = "left", torn = false, className = "", children }: StickerCardProps) {
+export default function StickerCard({ tone = "main", rotate = 0, tape = "left", torn = false, index = 0, className = "", children }: StickerCardProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const settled = { opacity: 1, y: 0, rotate };
+
   return (
-    <div className={`relative ${className}`} style={{ transform: `rotate(${rotate}deg)` }}>
+    <motion.div
+      className={`relative ${className}`}
+      initial={prefersReducedMotion ? settled : { opacity: 0, y: 30, rotate: rotate * 2.6 }}
+      whileInView={settled}
+      viewport={{ once: true, margin: "-60px" }}
+      whileHover={prefersReducedMotion ? undefined : { y: -6, scale: 1.02 }}
+      transition={{ type: "spring", stiffness: 230, damping: 17, delay: prefersReducedMotion ? 0 : index * 0.07 }}
+    >
       {tape !== "none" && (
         <span
           aria-hidden="true"
@@ -48,6 +61,6 @@ export default function StickerCard({ tone = "main", rotate = 0, tape = "left", 
       >
         {children}
       </div>
-    </div>
+    </motion.div>
   );
 }

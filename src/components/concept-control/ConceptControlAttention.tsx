@@ -1,9 +1,11 @@
+import { motion, useReducedMotion } from "motion/react";
 import { attentionStages } from "../../data/chapterOne";
 import ControlPanel from "./ControlPanel";
 
 const RADIUS = 224;
 
 export default function ConceptControlAttention() {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <section className="bg-sec text-main px-5 sm:px-10 py-16 sm:py-24">
       <div className="max-w-6xl mx-auto">
@@ -14,14 +16,24 @@ export default function ConceptControlAttention() {
 
         {/* Desktop: radial dial */}
         <div className="relative mx-auto hidden md:block" style={{ width: RADIUS * 2 + 160, height: RADIUS * 2 + 60 }}>
-          <div
+          <motion.div
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-main/12"
             style={{ width: RADIUS * 2, height: RADIUS * 2 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
           />
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-thr flex flex-col items-center justify-center text-main">
+          <motion.div
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-thr flex flex-col items-center justify-center text-main"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.4 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ type: "spring", stiffness: 260, damping: 18 }}
+          >
             <span className="text-[9px] font-black tracking-[0.18em]">STAGES</span>
             <span className="font-display font-black text-2xl tabular-nums leading-none mt-0.5">06</span>
-          </div>
+          </motion.div>
           {attentionStages.map((stage, i) => {
             const angle = i * 60 - 90;
             return (
@@ -30,7 +42,7 @@ export default function ConceptControlAttention() {
                 className="absolute left-1/2 top-1/2 w-44"
                 style={{ transform: `translate(-50%,-50%) rotate(${angle}deg) translate(${RADIUS}px) rotate(${-angle}deg)` }}
               >
-                <ControlPanel dark className="px-4 py-3.5">
+                <ControlPanel dark index={i} className="px-4 py-3.5">
                   <span className="block text-[10px] font-black tracking-[0.16em] text-thr mb-1.5 tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>

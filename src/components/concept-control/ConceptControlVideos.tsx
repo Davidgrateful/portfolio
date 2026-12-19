@@ -1,8 +1,10 @@
+import { motion, useReducedMotion } from "motion/react";
 import { videos, videoUrl, videoPoster, videoPlatformLabel } from "../../data/videos";
 import { Viewfinder } from "./ControlPanel";
 
 export default function ConceptControlVideos() {
   const recent = videos.slice(0, 6);
+  const prefersReducedMotion = useReducedMotion();
   return (
     <section className="bg-sec text-main px-5 sm:px-10 py-16 sm:py-24">
       <div className="max-w-6xl mx-auto">
@@ -14,8 +16,19 @@ export default function ConceptControlVideos() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
           {recent.map((video, i) => (
-            <a key={video.id} href={videoUrl(video)} target="_blank" rel="noopener noreferrer" className="group block">
-              <div className="relative aspect-[3/4] rounded-lg overflow-hidden border border-main/15 bg-main/5">
+            <motion.a
+              key={video.id}
+              href={videoUrl(video)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block"
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-40px" }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20, delay: prefersReducedMotion ? 0 : (i % 3) * 0.08 }}
+            >
+              <div className="relative aspect-[3/4] rounded-lg overflow-hidden border border-main/15 bg-main/5 group-hover:border-thr transition-colors duration-200">
                 <img
                   src={videoPoster(video)}
                   alt={video.title}
@@ -34,7 +47,7 @@ export default function ConceptControlVideos() {
                   </p>
                 </div>
               </div>
-            </a>
+            </motion.a>
           ))}
         </div>
       </div>

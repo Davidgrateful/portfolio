@@ -22,9 +22,10 @@ import Services from "./pages/Services";
 import Blog from "./pages/Blog";
 import Concept from "./pages/Concept";
 import ConceptControl from "./pages/ConceptControl";
+import ConceptCompare from "./pages/ConceptCompare";
 import NotFound from "./pages/NotFound";
 
-const CONCEPT_ROUTES = ["/concept", "/concept-control-deck"];
+const CONCEPT_ROUTES = ["/concept", "/concept-control-deck", "/concept-compare"];
 
 function App() {
   const { pathname } = useLocation();
@@ -71,6 +72,7 @@ function App() {
           <Route path="/events" element={<Events />} />
           <Route path="/concept" element={<Concept />} />
           <Route path="/concept-control-deck" element={<ConceptControl />} />
+          <Route path="/concept-compare" element={<ConceptCompare />} />
 
           {/* Old links from the previous template point to the current pages */}
           <Route path="/web3" element={<Navigate to="/" replace />} />

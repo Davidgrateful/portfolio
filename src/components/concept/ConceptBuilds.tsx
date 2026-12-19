@@ -24,6 +24,7 @@ export default function ConceptBuilds() {
               tone={tone}
               rotate={rotations[i % rotations.length]}
               tape={tapes[i % tapes.length]}
+              index={i}
               className="w-[16rem] sm:w-[18rem]"
             >
               <div className="p-3 sm:p-3.5">

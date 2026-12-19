@@ -1,21 +1,30 @@
 import { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 interface ControlPanelProps {
   dark?: boolean;
+  /** Position in a staggered group — panels power on in sequence from the hub outward. */
+  index?: number;
   className?: string;
   children: ReactNode;
 }
 
 /** A glass instrument-panel card — the base readout unit of the Control Deck concept. */
-export default function ControlPanel({ dark = false, className = "", children }: ControlPanelProps) {
+export default function ControlPanel({ dark = false, index = 0, className = "", children }: ControlPanelProps) {
+  const prefersReducedMotion = useReducedMotion();
   return (
-    <div
-      className={`rounded-xl backdrop-blur-sm ${
-        dark ? "bg-main/[0.06] border border-main/15 text-main" : "bg-sec/[0.03] border border-sec/15 text-sec"
+    <motion.div
+      className={`group rounded-xl backdrop-blur-sm border transition-colors duration-200 ${
+        dark ? "bg-main/[0.06] border-main/15 text-main hover:border-thr" : "bg-sec/[0.03] border-sec/15 text-sec hover:border-thr"
       } ${className}`}
+      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.8 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-40px" }}
+      whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+      transition={{ type: "spring", stiffness: 260, damping: 20, delay: prefersReducedMotion ? 0 : index * 0.09 }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
