@@ -4,7 +4,7 @@
  */
 
 import { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -20,9 +20,13 @@ import About from "./pages/About";
 import Events from "./pages/Events";
 import Services from "./pages/Services";
 import Blog from "./pages/Blog";
+import Concept from "./pages/Concept";
 import NotFound from "./pages/NotFound";
 
 function App() {
+  const { pathname } = useLocation();
+  const isConceptDemo = pathname === "/concept";
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -52,9 +56,9 @@ function App() {
     <>
       <ScrollToTop />
       <div className="text-sec min-h-screen font-sans selection:bg-sec selection:text-main transition-colors duration-700 bg-main">
-        <BackgroundWave />
+        {!isConceptDemo && <BackgroundWave />}
         <CustomCursor />
-        <Navbar />
+        {!isConceptDemo && <Navbar />}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/works" element={<Works />} />
@@ -62,6 +66,7 @@ function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/concept" element={<Concept />} />
 
           {/* Old links from the previous template point to the current pages */}
           <Route path="/web3" element={<Navigate to="/" replace />} />
@@ -70,8 +75,8 @@ function App() {
 
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <Footer />
-        <PortfolioGuide />
+        {!isConceptDemo && <Footer />}
+        {!isConceptDemo && <PortfolioGuide />}
       </div>
     </>
   );

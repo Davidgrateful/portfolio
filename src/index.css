@@ -13,6 +13,9 @@
   --color-blush: #f4c9bc;
   --color-sky: #c3d7f6;
   --color-lilac: #d9cff0;
+  /* Sticker Book concept demo only */
+  --color-mustard: #e8a93b;
+  --color-kraft: #ddd2bb;
   --color-background: var(--color-main);
   --color-foreground: var(--color-sec);
   --color-primary: var(--color-sec);
@@ -88,4 +91,32 @@ body {
 .pin-board > * {
   break-inside: avoid;
   margin-bottom: 1.25rem;
+}
+
+/* --- Sticker Book concept demo (/concept) --- */
+.concept-page {
+  background-color: var(--color-kraft);
+  background-image:
+    radial-gradient(rgba(22,22,26,0.07) 1px, transparent 1px),
+    radial-gradient(rgba(22,22,26,0.05) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.torn-bottom {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 100%,
+    96% 93%, 92% 100%, 88% 94%, 84% 100%, 80% 93%, 76% 100%, 72% 94%,
+    68% 100%, 64% 93%, 60% 100%, 56% 94%, 52% 100%, 48% 93%, 44% 100%,
+    40% 94%, 36% 100%, 32% 93%, 28% 100%, 24% 94%, 20% 100%, 16% 93%,
+    12% 100%, 8% 94%, 4% 100%, 0% 93%
+  );
+}
+
+.washi-tape {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.35) 0 6px,
+    rgba(255,255,255,0.1) 6px 12px
+  );
 }
