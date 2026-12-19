@@ -1,5 +1,5 @@
 import { Play } from "lucide-react";
-import { type Video, videoPoster, videoUrl } from "../../data/videos";
+import { type Video, videoPlatformLabel, videoPoster, videoUrl } from "../../data/videos";
 
 const aspect = { portrait: "aspect-[9/16]", landscape: "aspect-video", square: "aspect-square" };
 
@@ -48,7 +48,7 @@ export default function VideoCard({ video, compact = false }: { video: Video; co
       <div className="px-2 sm:px-3 pt-3 sm:pt-4">
         <h3 className="text-sm sm:text-base font-black tracking-tight leading-snug line-clamp-3">{video.title}</h3>
         <p className="mt-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-sec/40">
-          {shortDate(video.date)}<span className="hidden sm:inline"> · on X</span>
+          {shortDate(video.date)}<span className="hidden sm:inline"> · on {videoPlatformLabel(video)}</span>
         </p>
       </div>
     </a>

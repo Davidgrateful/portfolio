@@ -1,8 +1,10 @@
-// Content & Video: David's videos on X (@VCG_RUN), newest first.
+// Content & Video: David's videos on X (@VCG_RUN) and TikTok, newest first.
 // Posters live in /public/work/videos/<id>.jpg. To add a video, add an entry
-// and drop its thumbnail in that folder.
+// and drop its thumbnail in that folder. For a TikTok video, set
+// platform: "tiktok" and tiktokHandle (the id is the TikTok video id from its URL).
 
 export type VideoTopic = "Building in public" | "AI" | "Crypto" | "Creator life";
+export type VideoPlatform = "x" | "tiktok";
 
 export interface Video {
   id: string;
@@ -12,10 +14,16 @@ export interface Video {
   seconds: number;
   orientation: "portrait" | "landscape" | "square";
   topic: VideoTopic;
+  platform?: VideoPlatform; // defaults to "x"
+  tiktokHandle?: string; // required when platform is "tiktok"
 }
 
-export const videoUrl = (v: Video) => `https://x.com/VCG_RUN/status/${v.id}`;
+export const videoUrl = (v: Video) =>
+  (v.platform ?? "x") === "tiktok"
+    ? `https://www.tiktok.com/@${v.tiktokHandle}/video/${v.id}`
+    : `https://x.com/VCG_RUN/status/${v.id}`;
 export const videoPoster = (v: Video) => `/work/videos/${v.id}.jpg`;
+export const videoPlatformLabel = (v: Video) => ((v.platform ?? "x") === "tiktok" ? "TikTok" : "X");
 
 export const videos: Video[] = [
   {
