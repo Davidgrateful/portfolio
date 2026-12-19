@@ -56,9 +56,10 @@ export default function AboutPreview() {
                 <FloatingTag key={tag.label} {...tag} />
               ))}
             </div>
-            <p className="text-red text-[11px] font-black uppercase tracking-[0.35em] mb-5">The story so far</p>
-            <h2 className="text-4xl md:text-6xl font-black tracking-tighter leading-none">
-              I make people care.
+            <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9]">
+              I make
+              <br />
+              people care.
             </h2>
           </div>
         </FadeIn>
@@ -68,30 +69,24 @@ export default function AboutPreview() {
               I started in marketing — content, community, campaigns. Turns out getting people to care about something is basically the whole game.
             </p>
           </RevealLine>
-          <FadeIn delay={0.2}>
-            <p className="text-lg md:text-xl text-sky-300 font-bold mt-6">
-              Then I started building the things too.
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.3}>
-            <p className="text-lg md:text-xl text-white/70 leading-relaxed mt-6">
-              Mass Communication degree. A few years deep in crypto marketing — wallets, games, protocols, communities that actually show up. Somewhere along the way I picked up code, design, and a habit of shipping things nobody asked for.
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.4}>
-            <div className="flex items-center gap-2 mt-10">
-              <MagneticButton>
-                <Link to="/about" className="inline-flex items-center justify-center bg-white text-sec px-8 py-4 rounded-full font-black uppercase tracking-[0.16em] text-xs hover:bg-sky-100 transition-colors">
-                  The full story
-                </Link>
-              </MagneticButton>
-              <MagneticButton>
-                <Link to="/about" className="inline-flex items-center justify-center bg-white text-sec w-14 h-14 rounded-full hover:bg-sky-100 transition-colors group">
-                  <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </Link>
-              </MagneticButton>
-            </div>
-          </FadeIn>
+          <p className="text-lg md:text-xl text-thr font-bold mt-6">
+            Then I started building the things too.
+          </p>
+          <p className="text-lg md:text-xl text-white/70 leading-relaxed mt-6">
+            Mass Communication degree. A few years deep in crypto marketing — wallets, games, protocols, communities that actually show up. Somewhere along the way I picked up code, design, and a habit of shipping things nobody asked for.
+          </p>
+          <div className="flex items-center gap-2 mt-10">
+            <MagneticButton>
+              <Link to="/about" className="inline-flex items-center justify-center bg-white text-sec px-8 py-4 rounded-full font-black uppercase tracking-[0.16em] text-xs hover:bg-thr hover:text-white transition-colors">
+                The full story
+              </Link>
+            </MagneticButton>
+            <MagneticButton>
+              <Link to="/about" className="inline-flex items-center justify-center bg-white text-sec w-14 h-14 rounded-full hover:bg-thr hover:text-white transition-colors group">
+                <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+            </MagneticButton>
+          </div>
         </div>
       </div>
     </section>
