@@ -21,11 +21,14 @@ import Events from "./pages/Events";
 import Services from "./pages/Services";
 import Blog from "./pages/Blog";
 import Concept from "./pages/Concept";
+import ConceptControl from "./pages/ConceptControl";
 import NotFound from "./pages/NotFound";
+
+const CONCEPT_ROUTES = ["/concept", "/concept-control-deck"];
 
 function App() {
   const { pathname } = useLocation();
-  const isConceptDemo = pathname === "/concept";
+  const isConceptDemo = CONCEPT_ROUTES.includes(pathname);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -67,6 +70,7 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/events" element={<Events />} />
           <Route path="/concept" element={<Concept />} />
+          <Route path="/concept-control-deck" element={<ConceptControl />} />
 
           {/* Old links from the previous template point to the current pages */}
           <Route path="/web3" element={<Navigate to="/" replace />} />
